@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /produit.html
+Sitemap: https://vensora.pages.dev/sitemap.xml

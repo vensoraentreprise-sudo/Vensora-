@@ -1,0 +1,30 @@
+{
+  "divisions": [
+    {
+      "slug": "ebooks",
+      "name": "Ebooks et produits numériques"
+    },
+    {
+      "slug": "formations",
+      "name": "Formations"
+    },
+    {
+      "slug": "marketing-digital",
+      "name": "Marketing digital"
+    },
+    {
+      "slug": "creation-video",
+      "name": "Création vidéo et contenu"
+    },
+    {
+      "slug": "ia-automatisation",
+      "name": "IA et automatisation"
+    },
+    {
+      "slug": "logiciels-applications",
+      "name": "Logiciels et applications"
+    }
+  ],
+  "_aide": "Statuts : brouillon (invisible), publie (visible + achat), indisponible (visible, achat bloqué). Un produit « publie » doit avoir un lien Chariow https valide, sinon il reste invisible. Ne pas changer un slug déjà publié. Voir le README.",
+  "products": []
+}
