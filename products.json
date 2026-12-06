@@ -1,30 +1,29 @@
 {
   "divisions": [
-    {
-      "slug": "ebooks",
-      "name": "Ebooks et produits numériques"
-    },
-    {
-      "slug": "formations",
-      "name": "Formations"
-    },
-    {
-      "slug": "marketing-digital",
-      "name": "Marketing digital"
-    },
-    {
-      "slug": "creation-video",
-      "name": "Création vidéo et contenu"
-    },
-    {
-      "slug": "ia-automatisation",
-      "name": "IA et automatisation"
-    },
-    {
-      "slug": "logiciels-applications",
-      "name": "Logiciels et applications"
-    }
+    {"slug": "ebooks", "name": "Ebooks et produits numériques"},
+    {"slug": "formations", "name": "Formations"},
+    {"slug": "marketing-digital", "name": "Marketing digital"},
+    {"slug": "creation-video", "name": "Création vidéo et contenu"},
+    {"slug": "ia-automatisation", "name": "IA et automatisation"},
+    {"slug": "logiciels-applications", "name": "Logiciels et applications"}
   ],
-  "_aide": "Statuts : brouillon (invisible), publie (visible + achat), indisponible (visible, achat bloqué). Un produit « publie » doit avoir un lien Chariow https valide, sinon il reste invisible. Ne pas changer un slug déjà publié. Voir le README.",
-  "products": []
+  "_aide": "Statuts : brouillon (invisible), publie (visible + achat), indisponible (visible, achat bloqué). chariow_url doit commencer par https://. Ne pas changer un slug déjà publié.",
+  "products": [
+    {
+      "slug": "exemple-demo",
+      "demo": true,
+      "name": "Produit d'exemple (démonstration)",
+      "division": "ebooks",
+      "category": "Ebook",
+      "description": "Entrée de démonstration pour montrer la structure. Elle n'est pas publiée.",
+      "benefits": ["Exemple de bénéfice"],
+      "format": "Exemple : PDF",
+      "price": null,
+      "currency": "",
+      "cover": "",
+      "chariow_url": "",
+      "keywords": ["exemple"],
+      "status": "brouillon"
+    }
+  ]
 }

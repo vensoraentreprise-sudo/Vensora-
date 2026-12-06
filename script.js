@@ -5,13 +5,6 @@
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function httpsUrl(u) { try { var x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch (e) { return null; } }
-  /* Lien d'achat valide = https + domaine Chariow autorisé (config.js). Sinon : null. */
-  function chariowUrl(u) {
-    var x = httpsUrl(u); if (!x) return null;
-    var h = new URL(x).hostname.toLowerCase();
-    var ok = (C.chariowHosts || ["mychariow.market", "chariow.com"]).some(function (s) { return h === s || h.slice(-(s.length + 1)) === "." + s; });
-    return ok ? x : null;
-  }
   function price(p) {
     if (typeof p.price !== "number") return "";
     return p.price.toLocaleString("fr-FR") + " " + (p.currency || "");
@@ -41,7 +34,7 @@
       return r.json();
     }).then(function (d) {
       var list = (d.products || []).filter(function (p) {
-        return p && p.slug && p.name && ((p.status === "publie" && chariowUrl(p.chariow_url)) || p.status === "indisponible");
+        return p && p.slug && p.name && (p.status === "publie" || p.status === "indisponible");
       });
       return { divisions: d.divisions || [], products: list };
     });
@@ -125,7 +118,7 @@
     side.appendChild(el("h1", "", p.name));
     side.appendChild(el("p", "lead", p.description || ""));
     var pr = price(p); if (pr) side.appendChild(el("div", "price", pr));
-    var link = chariowUrl(p.chariow_url);
+    var link = httpsUrl(p.chariow_url);
     if (p.status === "publie" && link) { var buy = el("a", "btn", "Acheter maintenant"); buy.href = link; buy.rel = "noopener"; buy.style.marginTop = "14px"; side.appendChild(buy); side.appendChild(el("p", "", "Paiement sécurisé traité par Chariow.")); }
     else { var no = el("a", "btn", "Indisponible"); no.setAttribute("aria-disabled", "true"); no.style.marginTop = "14px"; side.appendChild(no); }
     var top = el("div", "two"); top.appendChild(c); top.appendChild(side); box.appendChild(top);
