@@ -96,3 +96,271 @@ nav a[href="/espace-client/"]{border:1px solid var(--line);margin-left:4px}
 .guide .gb{display:flex;gap:8px;flex-wrap:wrap}.guide .gb a,.guide .gb button{min-height:44px;padding:8px 14px;border-radius:99px;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--w);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
 .guide .gb a{background:var(--e);color:#fff;border-color:var(--e)}
 @media(prefers-reduced-motion:no-preference){.guide{animation:gin .4s ease-out}@keyframes gin{from{opacity:0;transform:translateY(12px)}}}
+
+
+/* =========================================
+   VENSORA — IDENTITÉ VISUELLE
+   GRAPHITE & SOFT CORAL
+   Glassmorphism Premium
+   ========================================= */
+
+:root {
+  color-scheme: light;
+
+  --ink: #343840;
+  --mut: #74777D;
+  --line: #E1DEDC;
+  --bg: #F4F4F3;
+  --card: rgba(255,255,255,.78);
+  --w: #FFFFFF;
+  --glass: rgba(255,255,255,.58);
+  --tint: #F0E5E1;
+
+  --e: #D9826B;
+  --e2: #B96755;
+
+  --r: 18px;
+}
+
+/* MODE SOMBRE */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink: #F0EEEC;
+  --mut: #B7B2AF;
+  --line: #484342;
+  --bg: #242323;
+  --card: rgba(55,51,50,.82);
+  --w: #302D2C;
+  --glass: rgba(55,51,50,.68);
+  --tint: #493A36;
+
+  --e: #D9826B;
+  --e2: #E49A84;
+}
+
+/* FOND GLOBAL */
+
+body {
+  background:
+    radial-gradient(
+      850px 450px at 90% 0%,
+      rgba(217,130,107,.10),
+      transparent 65%
+    ),
+    var(--bg);
+  color: var(--ink);
+}
+
+/* NAVIGATION ET EN-TÊTE */
+
+header {
+  background: var(--glass);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(52,56,64,.035);
+}
+
+nav a {
+  color: var(--mut);
+}
+
+nav a[aria-current="page"] {
+  background: var(--w);
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgba(52,56,64,.08);
+}
+
+/* TITRES ET TEXTES */
+
+h1 span {
+  color: var(--e);
+}
+
+h1, h2, h3 {
+  color: var(--ink);
+}
+
+p {
+  color: var(--mut);
+}
+
+/* BOUTONS */
+
+.btn {
+  background: var(--e);
+  border-color: var(--e);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(185,103,85,.17);
+}
+
+.btn:hover {
+  background: var(--e2);
+  border-color: var(--e2);
+}
+
+.btn.ghost {
+  background: var(--glass);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.btn.ghost:hover {
+  border-color: var(--e);
+}
+
+/* CARTES ET PANNEAUX VITRÉS */
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(52,56,64,.055);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+a.card:hover {
+  border-color: var(--e);
+}
+
+.glass,
+.dv div,
+.tools,
+.guide {
+  background: var(--glass);
+  border-color: var(--line);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* IMAGES ET APERÇUS */
+
+.shot,
+.dv {
+  background: #EAE5E2;
+  box-shadow: 0 18px 45px rgba(52,56,64,.10);
+}
+
+.cover {
+  background: #F0E5E1;
+  color: var(--e2);
+}
+
+[data-theme="dark"] .shot,
+[data-theme="dark"] .dv {
+  background: #393433;
+}
+
+[data-theme="dark"] .cover {
+  background: #493A36;
+}
+
+/* BADGES ET FORMULAIRES */
+
+.badge,
+.status {
+  background: var(--glass);
+  border-color: var(--line);
+  color: var(--mut);
+}
+
+input,
+select {
+  background: var(--w);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline-color: var(--e);
+}
+
+/* ÉLÉMENTS DE NAVIGATION ET DE PRÉSENTATION */
+
+.steps li::before {
+  background: var(--e);
+  color: #FFFFFF;
+}
+
+.chips i.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.phone {
+  background: #343840;
+}
+
+.notch {
+  background: #74777D;
+}
+
+.empty,
+.note,
+.faq details,
+.soon div {
+  background: var(--glass);
+  border-color: var(--line);
+}
+
+/* SECTIONS ET PIED DE PAGE */
+
+.band,
+footer {
+  background: var(--glass);
+  border-color: var(--line);
+}
+
+footer .links a:hover {
+  color: var(--e2);
+}
+
+/* GUIDE VENSORA */
+
+.guide {
+  box-shadow: 0 18px 40px rgba(52,56,64,.12);
+}
+
+.guide .gb a {
+  background: var(--e);
+  border-color: var(--e);
+  color: #FFFFFF;
+}
+
+.guide .gb button {
+  background: var(--w);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* ANIMATIONS DISCRÈTES */
+
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .btn,
+  .dv img {
+    transition:
+      background .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease,
+      transform .25s ease;
+  }
+
+  a.card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
