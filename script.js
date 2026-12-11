@@ -70,6 +70,8 @@
     data.divisions.forEach(function (d) { var o = el("option", "", d.name); o.value = d.slug; fd.appendChild(o); });
     var cats = {}; data.products.forEach(function (p) { if (p.category) cats[p.category] = 1; });
     Object.keys(cats).sort().forEach(function (c) { var o = el("option", "", c); o.value = c; fc.appendChild(o); });
+    var pre = new URLSearchParams(location.search).get("division");
+    if (pre) fd.value = pre;
     function render() {
       var t = norm(q.value.trim());
       var res = data.products.filter(function (p) {
